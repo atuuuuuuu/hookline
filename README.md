@@ -17,7 +17,7 @@ A <a href="https://spicetify.app">Spicetify</a> extension that draws the parts o
 ### By hand
 
 1. Download `hookline.js` from the [latest release](https://github.com/atuuuuuuu/hookline/releases/latest).
-2. Put it in your Spicetify `Extensions` folder. To find it, run `spicetify config-dir` and open the `Extensions` folder inside.
+2. Put it in the `Extensions` folder inside your Spicetify folder. `spicetify path userdata` prints where that folder is, and `spicetify config-dir` opens it.
 3. Run:
    ```sh
    spicetify config extensions hookline.js
