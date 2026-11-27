@@ -2,7 +2,7 @@
   {
     "name": "Hookline",
     "description": "See the parts of every song on the progress bar. Loop any part, jump to the hook, and set where songs start and end.",
-    "preview": "docs/preview.png",
+    "preview": "docs/marketplace-preview.png",
     "main": "dist/hookline.js",
     "readme": "README.md",
     "authors": [{ "name": "atu", "url": "https://github.com/atuuuuuuu" }],
