@@ -1,0 +1,268 @@
+/* Hookline. Colors come from the theme's --spice-* variables so it fits any theme. */
+
+.hookline-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* song parts: a thin strip just above the progress line */
+.hl-strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(50% + 5px);
+  height: 4px;
+}
+.hl-sec {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  min-width: 2px;
+  border-radius: 2px;
+  background: rgba(var(--spice-rgb-text, 255, 255, 255), var(--hl-tone, 0.5));
+  transform-origin: bottom;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.hl-sec.is-static {
+  cursor: default;
+}
+.hl-sec.is-hook {
+  background: var(--spice-button, #1db954);
+}
+.hl-sec.is-now {
+  transform: scaleY(1.75);
+}
+.hl-strip:hover .hl-sec:hover {
+  transform: scaleY(2.25);
+}
+
+/* start and end points: the cut-off part of the bar is hatched */
+.hl-trim {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  pointer-events: none;
+  background: repeating-linear-gradient(135deg, rgba(var(--spice-rgb-player, 24, 24, 24), 0.85) 0 2px, transparent 2px 4px);
+}
+
+/* loop: tinted band with two draggable handles */
+.hl-loop {
+  position: absolute;
+  top: 50%;
+  height: 12px;
+  transform: translateY(-50%);
+  border-radius: 3px;
+  background: rgba(var(--spice-rgb-button, 29, 185, 84), 0.3);
+}
+.hl-handle {
+  position: absolute;
+  top: 50%;
+  width: 4px;
+  height: 16px;
+  margin-left: -2px;
+  transform: translateY(-50%);
+  border-radius: 2px;
+  background: var(--spice-button, #1db954);
+  pointer-events: auto;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.hl-handle::before {
+  content: "";
+  position: absolute;
+  inset: -4px -6px;
+}
+
+.hl-tip {
+  position: fixed;
+  z-index: 10000;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--spice-card, #282828);
+  color: var(--spice-text, #fff);
+  box-shadow: 0 4px 12px rgba(var(--spice-rgb-shadow, 0, 0, 0), 0.5);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.hl-menu {
+  position: fixed;
+  z-index: 10000;
+}
+.hl-menu .main-contextMenu-menu {
+  min-width: 220px;
+  max-width: 360px;
+  margin: 0;
+  padding: 4px;
+  border-radius: 4px;
+  list-style: none;
+  background: var(--spice-card, #282828);
+  box-shadow: 0 16px 24px rgba(var(--spice-rgb-shadow, 0, 0, 0), 0.3), 0 6px 8px rgba(var(--spice-rgb-shadow, 0, 0, 0), 0.2);
+}
+
+.hl-menu-divider {
+  height: 1px;
+  margin: 4px 8px;
+  background: rgba(var(--spice-rgb-text, 255, 255, 255), 0.1);
+  list-style: none;
+}
+
+/* settings: mirrors Spotify's own settings rows */
+.hl-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 8px;
+}
+.hl-intro {
+  margin: 0 0 8px;
+  color: var(--spice-subtext, #b3b3b3);
+}
+.hl-heading {
+  margin: 20px 0 4px;
+  color: var(--spice-text, #fff);
+}
+.hl-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 10px 0;
+}
+.hl-row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.hl-row-title {
+  color: var(--spice-text, #fff);
+}
+.hl-row-hint {
+  color: var(--spice-subtext, #b3b3b3);
+}
+.hl-row-hint kbd {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--spice-main-elevated, #242424);
+  color: var(--spice-text, #fff);
+  font: inherit;
+}
+.hl-row-control {
+  flex: none;
+}
+
+.hl-toggle {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+}
+.hl-toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+.hl-toggle-track {
+  display: flex;
+  align-items: center;
+  width: 42px;
+  height: 24px;
+  padding: 2px;
+  box-sizing: border-box;
+  border-radius: 24px;
+  background: var(--spice-button-disabled, #535353);
+  transition: background-color 0.15s ease;
+}
+.hl-toggle-knob {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--spice-text, #fff);
+  transition: transform 0.15s ease;
+}
+.hl-toggle input:checked + .hl-toggle-track {
+  background: var(--spice-button, #1db954);
+}
+.hl-toggle input:checked + .hl-toggle-track .hl-toggle-knob {
+  transform: translateX(18px);
+}
+.hl-toggle input:focus-visible + .hl-toggle-track {
+  outline: 2px solid var(--spice-text, #fff);
+  outline-offset: 2px;
+}
+
+.hl-select {
+  height: 32px;
+  min-width: 160px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--spice-main-elevated, #242424);
+  color: var(--spice-text, #fff);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.hl-button {
+  height: 32px;
+  padding: 0 16px;
+  border: 1px solid var(--spice-subtext, #b3b3b3);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--spice-text, #fff);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.hl-button:hover:not(:disabled) {
+  border-color: var(--spice-text, #fff);
+  transform: scale(1.04);
+}
+.hl-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.hl-button-quiet {
+  border-color: transparent;
+  color: var(--spice-subtext, #b3b3b3);
+  font-weight: 400;
+}
+.hl-button-quiet:hover:not(:disabled) {
+  border-color: transparent;
+  color: var(--spice-text, #fff);
+}
+.hl-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+/* playbar button: Spotify's own button classes, plus an active state like Spotify's shuffle/repeat */
+.hl-playbar-btn {
+  position: relative;
+}
+.hl-playbar-btn svg {
+  display: block;
+}
+.hl-playbar-btn.is-active {
+  color: var(--spice-button-active, #1ed760);
+}
+.hl-playbar-btn.is-active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: currentColor;
+}

@@ -1,0 +1,48 @@
+name: Bug report
+description: Something in Hookline does not work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what Hookline did instead.
+    validations:
+      required: true
+  - type: input
+    id: spotify
+    attributes:
+      label: Spotify version
+      description: Spotify menu, About Spotify. For example 1.3.10.2586.
+    validations:
+      required: true
+  - type: input
+    id: spicetify
+    attributes:
+      label: Spicetify version
+      description: Output of `spicetify -v`.
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: [macOS, Windows, Linux]
+    validations:
+      required: true
+  - type: input
+    id: theme
+    attributes:
+      label: Theme
+      description: The Spicetify theme you use, or "none".
+  - type: textarea
+    id: console
+    attributes:
+      label: Console output
+      description: Run `spicetify enable-devtools`, open DevTools (Cmd+Option+I or Ctrl+Shift+I), and paste any lines that start with [Hookline].
+      render: text
+  - type: input
+    id: song
+    attributes:
+      label: Song link
+      description: If it only happens on one song, its Spotify link.
