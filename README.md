@@ -5,7 +5,7 @@
 <p align="center"><b>See the song. Loop the hook. Cut the rest.</b><br>
 A <a href="https://spicetify.app">Spicetify</a> extension that draws the parts of every song on Spotify's progress bar, so you can loop any part, jump to the chorus, and decide where each song starts and ends.</p>
 
-<p align="center"><img src="docs/preview.png" alt="Hookline in Spotify: song parts above the progress bar, a loop around one part, and the right-click menu"></p>
+<p align="center"><img src="docs/demo.gif" alt="Hookline demo: hovering the song parts, looping the hook from the right-click menu, dragging the loop edge, and turning the loop off"></p>
 
 ## Install
 
@@ -37,6 +37,8 @@ To remove it: `spicetify config extensions hookline.js-` and then `spicetify app
 **Start and end points.** Right-click the bar and choose **Start this song at 0:12** or **End this song at 3:40**. Hookline remembers them, and the song starts and stops there every time it plays: no more long intros, silent endings or hidden tracks. The cut-off parts of the bar are hatched.
 
 **Fits your theme.** Every color comes from your theme's `--spice-*` colors, and the menus and settings reuse Spotify's own look.
+
+<p align="center"><img src="docs/preview.png" width="720" alt="Hookline: song parts above the progress bar, a loop around one part, and the right-click menu"></p>
 
 | Right-click menu | Settings |
 |---|---|

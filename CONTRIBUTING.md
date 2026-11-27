@@ -35,4 +35,4 @@ While you work, `npm run watch` rebuilds on every save, and `spicetify watch -le
 | `src/settings.ts` | Settings and saved start/end points in `Spicetify.LocalStorage` |
 | `src/settingsModal.tsx` | The settings window |
 | `src/menu.ts` | The right-click menu, built on Spotify's own menu classes |
-| `tools/` | Dev helpers that drive a Spotify started with `--remote-debugging-port=9333` |
+| `tools/` | Dev helpers that drive a Spotify started with `--remote-debugging-port=9333`. `node tools/record.mjs` re-records `docs/demo.gif` (it captures only the Spotify window). |

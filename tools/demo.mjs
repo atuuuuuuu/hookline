@@ -15,6 +15,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const CURSOR = `<svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 2l15 11-6.5 1.2L16.5 21l-3 1.4-3.6-6.8L4 20z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
 await js(`(()=>{document.getElementById('hl-cursor')?.remove();const c=document.createElement('div');c.id='hl-cursor';c.innerHTML=${JSON.stringify(CURSOR)};c.style.cssText='position:fixed;z-index:2147483647;pointer-events:none;left:0;top:0;transform:translate(-3px,-2px)';document.body.append(c);return 1})()`);
 
+// dim the page above the player so the demo reads at GIF size; it lives inside Spotify's root at z 4,
+// under Spotify's toasts (z 5) so they stay readable, and under Hookline's menu and tooltip
+await js(`(()=>{document.getElementById('hl-dim')?.remove();const f=document.querySelector('[data-testid=now-playing-bar]')||document.querySelector('footer');const top=f?Math.round(f.getBoundingClientRect().top):innerHeight-90;const d=document.createElement('div');d.id='hl-dim';d.style.cssText='position:fixed;left:0;right:0;top:0;height:'+top+'px;z-index:4;pointer-events:none;background:rgba(var(--spice-rgb-main,18,18,18),.92)';let root=f;while(root&&root.parentElement!==document.body)root=root.parentElement;(root||document.body).append(d);return top})()`);
+
 let pos = [900, 700];
 async function moveTo(x, y, ms = 600) {
   const steps = Math.max(1, Math.round(ms / 25));
@@ -47,7 +51,7 @@ async function drag(x, y, ms = 900) {
 const center = (sel, i = 0) => js(`(()=>{const e=[...document.querySelectorAll(${JSON.stringify(sel)})][${i}];if(!e)return null;const r=e.getBoundingClientRect();return [Math.round(r.x+r.width/2),Math.round(r.y+r.height/2)]})()`);
 
 // scene: a clean start just before the hook
-await js(`(async()=>{if(document.querySelector('.hl-loop'))document.querySelector('.hl-playbar-btn').click();const d=await Spicetify.getAudioData();Spicetify.Player.seek(Math.round(d.sections[1].start*1000)+2000);return 1})()`);
+await js(`(async()=>{Spicetify.Player.setVolume(0);if(!Spicetify.Player.isPlaying())Spicetify.Player.play();await new Promise(r=>setTimeout(r,800));if(document.querySelector('.hl-loop'))document.querySelector('.hl-playbar-btn').click();const d=await Spicetify.getAudioData();Spicetify.Player.seek(Math.round(d.sections[1].start*1000)+2000);return 1})()`);
 await sleep(1200);
 
 const segCount = await js(`document.querySelectorAll('.hl-sec').length`);
@@ -88,6 +92,6 @@ await click();
 await sleep(1200);
 await moveTo(bx - 120, by - 120, 500);
 await sleep(600);
-await js(`(()=>{document.getElementById('hl-cursor')?.remove();return 1})()`);
+await js(`(()=>{document.getElementById('hl-cursor')?.remove();document.getElementById('hl-dim')?.remove();return 1})()`);
 ws.close();
 console.log("demo done");
